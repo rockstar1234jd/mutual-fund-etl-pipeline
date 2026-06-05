@@ -1,0 +1,15 @@
+## 07_scheme_performance.csv
+
+### Cleaning Performed
+- Removed duplicate records.
+- Validated all performance and risk metrics as numeric values.
+- Checked expense ratio values against the acceptable range (0.1%–2.5%).
+- Verified data completeness for critical performance metrics.
+
+### Results
+- Total Records Before Cleaning: 40
+- Total Records After Cleaning: 40
+- Expense Ratio Anomalies: 0
+
+### Conclusion
+The dataset was clean and required minimal transformation. All performance metrics were valid and expense ratios fell within the expected range.

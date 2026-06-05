@@ -1,3 +1,9 @@
+venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+.env
+
 # Python
 __pycache__/
 *.py[cod]
@@ -13,3 +19,8 @@ data/processed/
 
 # VSCode
 .vscode/
+
+venv/
+__pycache__/
+untitled.ipynb/
+.ipynb_checkpoints/
