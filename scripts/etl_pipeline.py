@@ -1,8 +1,26 @@
+import pandas as pd
+from sqlalchemy import create_engine
 from pathlib import Path
 
-files = list(Path("data/processed").glob("*.csv"))
+db_path = "data/db/bluestock_mf.db"
 
-for f in files:
-    print(f.name)
+engine = create_engine(f"sqlite:///{db_path}")
 
-print("\nTotal Files:", len(files))
+processed_folder = Path("data/processed")
+
+for file in processed_folder.glob("*.csv"):
+
+    table_name = file.stem.replace("_cleaned", "")
+
+    df = pd.read_csv(file)
+
+    df.to_sql(
+        table_name,
+        engine,
+        if_exists="replace",
+        index=False
+    )
+
+    print(f"Loaded table: {table_name}")
+
+print("\nDatabase creation completed.")

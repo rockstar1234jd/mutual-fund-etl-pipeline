@@ -24,3 +24,5 @@ venv/
 __pycache__/
 untitled.ipynb/
 .ipynb_checkpoints/
+*.db
+Untitled.ipynb
