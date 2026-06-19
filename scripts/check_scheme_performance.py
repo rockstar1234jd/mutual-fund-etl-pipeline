@@ -1,13 +1,26 @@
+"""
+check_scheme_performance.py
+----------------------------
+Cleans and validates the scheme performance dataset (07_scheme_performance.csv).
+
+Operations performed:
+  - Remove duplicate rows.
+  - Coerce all numeric metric columns to float, replacing invalid entries with NaN.
+  - Identify and report expense ratio anomalies (outside the 0.1% – 2.5% range).
+  - Drop rows with missing values in critical numeric columns.
+  - Save the cleaned file to data/processed/.
+
+Usage:
+    python scripts/check_scheme_performance.py
+
+Output:
+    data/processed/07_scheme_performance_cleaned.csv
+"""
+
 import pandas as pd
 
-# Load dataset
-df = pd.read_csv("data/raw/07_scheme_performance.csv")
 
-# Remove duplicates
-df = df.drop_duplicates()
-
-# Numeric columns to validate
-numeric_cols = [
+NUMERIC_COLS = [
     "return_1yr_pct",
     "return_3yr_pct",
     "return_5yr_pct",
@@ -20,31 +33,60 @@ numeric_cols = [
     "max_drawdown_pct",
     "aum_crore",
     "expense_ratio_pct",
-    "morningstar_rating"
+    "morningstar_rating",
 ]
 
-for col in numeric_cols:
-    df[col] = pd.to_numeric(df[col], errors="coerce")
+EXPENSE_RATIO_MIN = 0.1
+EXPENSE_RATIO_MAX = 2.5
 
-# Find expense ratio anomalies
-anomalies = df[
-    (df["expense_ratio_pct"] < 0.1) |
-    (df["expense_ratio_pct"] > 2.5)
-]
 
-print("Expense Ratio Anomalies:")
-print(anomalies[["scheme_name", "expense_ratio_pct"]])
+def clean_scheme_performance(
+    input_path: str = "data/raw/07_scheme_performance.csv",
+    output_path: str = "data/processed/07_scheme_performance_cleaned.csv",
+) -> pd.DataFrame:
+    """
+    Load, validate, clean, and save the scheme performance dataset.
 
-print("\nTotal Anomalies:", len(anomalies))
+    Parameters
+    ----------
+    input_path : str
+        Path to the raw scheme performance CSV file.
+    output_path : str
+        Destination path for the cleaned CSV file.
 
-# Remove rows with critical missing numeric values
-df = df.dropna(subset=numeric_cols)
+    Returns
+    -------
+    pd.DataFrame
+        Cleaned scheme performance dataframe.
+    """
+    df = pd.read_csv(input_path)
 
-# Save cleaned dataset
-df.to_csv(
-    "data/processed/07_scheme_performance_cleaned.csv",
-    index=False
-)
+    # Remove exact duplicates
+    df = df.drop_duplicates()
 
-print("\nCleaning completed successfully!")
-print("Final Shape:", df.shape)
+    # Coerce numeric columns; invalid entries become NaN
+    for col in NUMERIC_COLS:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+
+    # Report expense ratio anomalies before dropping
+    anomalies = df[
+        (df["expense_ratio_pct"] < EXPENSE_RATIO_MIN)
+        | (df["expense_ratio_pct"] > EXPENSE_RATIO_MAX)
+    ]
+    print(f"Expense Ratio Anomalies ({len(anomalies)} found):")
+    if not anomalies.empty:
+        print(anomalies[["scheme_name", "expense_ratio_pct"]].to_string(index=False))
+
+    # Drop rows with missing values in critical columns
+    df = df.dropna(subset=NUMERIC_COLS)
+
+    df.to_csv(output_path, index=False)
+
+    print(f"\nCleaning completed. Saved to {output_path}")
+    print(f"Final shape: {df.shape}")
+
+    return df
+
+
+if __name__ == "__main__":
+    clean_scheme_performance()

@@ -13,4 +13,4 @@ All scheme codes from the fund master dataset were compared against the NAV hist
 
 ## Conclusion
 
-The validation confirms that NAV data availability was checked for all AMFI scheme codes. Any missing codes should be investigated before further analysis.
+Validation passed. All AMFI codes in the fund master have corresponding NAV history records.
