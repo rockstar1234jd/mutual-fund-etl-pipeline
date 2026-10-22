@@ -1,6 +1,8 @@
 # Mutual Fund Analytics Platform
 
-An end-to-end FinTech analytics capstone that transforms raw mutual fund datasets into actionable investment intelligence. The platform combines data engineering, statistical analysis, risk evaluation, and dashboard visualization into a unified analytical workflow.
+An end-to-end FinTech analytics capstone that combines data ingestion, cleaning, SQL storage, fund-performance analysis, risk metrics, and dashboard reporting in a reproducible workflow.
+
+> **Data and decision-use note:** This is an educational analytics project, not investment advice. Confirm the date, provenance, and completeness of each dataset before using a metric. Historical performance and computed risk measures do not guarantee future results.
 
 **Tools:** Python · Pandas · NumPy · SQLite · SQLAlchemy · Matplotlib · Seaborn · Power BI · Jupyter Notebook · GitHub
 
